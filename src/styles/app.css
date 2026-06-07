@@ -1,0 +1,65 @@
+:root, [data-theme="dark"] {
+  --bg:#0a0e14; --bg2:#0f1520; --panel:#131b29; --panel2:#172033;
+  --line:#22304a; --ink:#e8edf6; --muted:#8593ab; --faint:#5b6680;
+  --teal:#2dd4bf; --teal-dim:#155e54; --amber:#f5b14b; --rose:#fb7185;
+  --violet:#a78bfa; --green:#4ade80;
+}
+[data-theme="light"] {
+  --bg:#f4f6fb; --bg2:#eef1f7; --panel:#ffffff; --panel2:#f0f3f9;
+  --line:#dde3ee; --ink:#1a2333; --muted:#5d6b85; --faint:#94a0b8;
+  --teal:#0d9488; --teal-dim:#5eead4; --amber:#c97f17; --rose:#e11d48;
+  --violet:#7c5cd6; --green:#16a34a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 76px; position: relative; }
+.screen { padding: 18px; }
+.h1 { font-size: 26px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 17px; margin-bottom: 14px; }
+.input, .select {
+  width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+  border-radius: 12px; padding: 13px 14px; font-size: 15px; outline: none; margin-bottom: 12px;
+}
+.input:focus, .select:focus { border-color: var(--teal); }
+.btn { width: 100%; background: var(--teal); color: #04201c; border: none; border-radius: 13px;
+  padding: 15px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: .6; }
+.btn-sm { background: var(--teal); color: #04201c; border: none; border-radius: 11px;
+  padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.link { color: var(--teal); background: none; border: none; cursor: pointer; font-size: 14px; }
+.row { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+  display: flex; align-items: center; gap: 12px; margin-bottom: 11px; }
+.row .grow { flex: 1; min-width: 0; }
+.name { font-weight: 600; font-size: 14.5px; }
+.meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.label { display: block; font-size: 12px; color: var(--muted); margin: 16px 0 8px;
+  text-transform: uppercase; letter-spacing: .5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  border-radius: 99px; padding: 8px 13px; font-size: 12.5px; cursor: pointer; }
+.chip.on { background: rgba(45,212,191,.14); border-color: var(--teal-dim); color: var(--teal); }
+.pill { font-size: 10.5px; padding: 4px 9px; border-radius: 99px; font-family: monospace; }
+.pill.pending { background: rgba(245,177,75,.13); color: var(--amber); }
+.pill.conn { background: rgba(74,222,128,.13); color: var(--green); }
+.tabs { display: flex; gap: 7px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 13px; padding: 5px; margin-bottom: 16px; }
+.tabs .tab { flex: 1; text-align: center; padding: 9px 4px; border-radius: 9px; font-size: 13px;
+  color: var(--muted); cursor: pointer; border: none; background: none; }
+.tabs .tab.on { background: rgba(45,212,191,.14); color: var(--teal); font-weight: 600; }
+.tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+  background: var(--panel); border-top: 1px solid var(--line); display: flex; padding: 10px 0 16px; }
+.tabbar a { flex: 1; text-align: center; text-decoration: none; color: var(--faint); font-size: 11px; }
+.tabbar a.active { color: var(--teal); }
+.tabbar .ic { font-size: 18px; display: block; }
+.center { display: flex; align-items: center; justify-content: center; min-height: 60vh; color: var(--muted); }
+.logo { width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 16px;
+  background: linear-gradient(150deg,#16b3a6,#2b8fd6); display: grid; place-items: center;
+  color: #fff; font-size: 30px; font-weight: 700; }
+.themebtn { position: absolute; top: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line);
+  color: var(--ink); border-radius: 10px; width: 38px; height: 38px; cursor: pointer; font-size: 16px; }

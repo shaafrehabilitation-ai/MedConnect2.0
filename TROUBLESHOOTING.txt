@@ -1,0 +1,70 @@
+MedConnect 2.0 — Troubleshooting (Netlify + Neon)
+=================================================
+
+Work down the list — each has the exact fix.
+
+
+1) Functions return 500 / "Internal error"
+-------------------------------------------
+Most often: DATABASE_URL is missing or wrong.
+Fix:
+  - Netlify -> Site settings -> Environment variables -> confirm DATABASE_URL
+    is set and is your full Neon string ending in ?sslmode=require
+  - After adding/changing env vars, you must REDEPLOY (Netlify -> Deploys ->
+    Trigger deploy). Env changes don't apply to old builds.
+
+
+2) Everything returns 401 / can't stay logged in
+-------------------------------------------------
+Cause: JWT_SECRET not set, or it changed between deploys.
+Fix:
+  - Set JWT_SECRET in Netlify env vars and keep it the SAME.
+  - If you change it, existing tokens stop working — just log in again.
+
+
+3) /api/seed says "Forbidden"
+------------------------------
+Cause: the key in the URL must exactly match JWT_SECRET.
+Fix: visit  /api/seed?key=THE_EXACT_JWT_SECRET_YOU_SET
+
+
+4) "relation \"users\" does not exist"
+--------------------------------------
+Cause: you didn't run the schema in Neon yet.
+Fix: open Neon SQL Editor, paste netlify/functions/_shared/schema.sql, run it.
+
+
+5) Build fails on Netlify
+-------------------------
+Fix:
+  - Check the deploy log (Netlify -> Deploys -> click the failed one).
+  - Make sure netlify.toml is in the repo root.
+  - The functions have their own package.json (netlify/functions/package.json)
+    so Netlify installs @neondatabase/serverless, bcryptjs, jsonwebtoken for them.
+
+
+6) API calls 404
+----------------
+Cause: the /api/* redirect isn't applied.
+Fix: confirm netlify.toml is at the repo root and contains the
+     /api/*  ->  /.netlify/functions/:splat  redirect (it does by default).
+
+
+7) Page refresh gives 404 (e.g. on /partners)
+----------------------------------------------
+Cause: SPA fallback missing.
+Fix: netlify.toml already has the /*  ->  /index.html  redirect. Make sure the
+     file is committed.
+
+
+8) CORS errors
+--------------
+The functions already send permissive CORS headers. If you host the frontend on
+the SAME Netlify site (the normal setup), you won't hit CORS at all.
+
+
+DEMO LOGINS (after seeding)
+---------------------------
+Any seeded email, password "password123", e.g.:
+  sana@demo.com / password123
+  omar@demo.com / password123
